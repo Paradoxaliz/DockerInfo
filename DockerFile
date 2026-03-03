@@ -1,0 +1,13 @@
+# Базовый образ
+FROM python:3.10-slim
+
+# Установка зависимостей
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+# Копирование исходного кода
+COPY . .
+
+# Команда по умолчанию
+CMD ["python", "app.py"]
